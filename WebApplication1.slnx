@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/WebApplication1/">
+    <Project Path="EmployeeMvc/EmployeeMvc.csproj" Id="1b55fbfc-9a8e-4c11-a333-61f00f568a20" />
+    <Project Path="WebApplication1/EmployeeApi.csproj" />
+  </Folder>
+</Solution>

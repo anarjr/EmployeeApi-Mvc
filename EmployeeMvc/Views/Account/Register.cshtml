@@ -1,0 +1,38 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Create an account";
+}
+
+<section class="auth-shell auth-shell-register">
+    <div class="auth-card">
+        <div class="auth-card-heading">
+            <div class="auth-icon auth-icon-warm" aria-hidden="true">&#10022;</div>
+            <span class="eyebrow">YOUR TEAM STARTS HERE</span>
+            <h1>Let’s get to know you.</h1>
+            <p>Create an account to get your workspace started.</p>
+        </div>
+
+        <form asp-action="Register" method="post" class="auth-form">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="All" class="api-errors" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label">Username</label>
+                <input asp-for="UserName" class="form-control form-control-lg" autocomplete="username" placeholder="Choose a username" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email address</label>
+                <input asp-for="Email" class="form-control form-control-lg" autocomplete="email" placeholder="you@company.com" />
+            </div>
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label">Password</label>
+                <div class="password-wrap">
+                    <input asp-for="Password" class="form-control form-control-lg" type="password" autocomplete="new-password" placeholder="Create a password" data-password-input />
+                    <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100 auth-submit">Create account <span aria-hidden="true">&#8594;</span></button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a asp-action="Login">Log in</a></p>
+    </div>
+</section>

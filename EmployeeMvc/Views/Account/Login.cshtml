@@ -1,0 +1,36 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Log in";
+    var returnUrl = ViewData["ReturnUrl"] as string;
+}
+
+<section class="auth-shell">
+    <div class="auth-card">
+        <div class="auth-card-heading">
+            <div class="auth-icon" aria-hidden="true">&#8594;</div>
+            <span class="eyebrow">WELCOME BACK</span>
+            <h1>Good to see you.</h1>
+            <p>Log in to pick up right where you left off.</p>
+        </div>
+
+        <form asp-action="Login" method="post" class="auth-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@returnUrl" />
+            <div asp-validation-summary="All" class="api-errors" role="alert"></div>
+            <div class="mb-3">
+                <label asp-for="UserName" class="form-label">Username</label>
+                <input asp-for="UserName" class="form-control form-control-lg" autocomplete="username" placeholder="Your username" />
+            </div>
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label">Password</label>
+                <div class="password-wrap">
+                    <input asp-for="Password" class="form-control form-control-lg" type="password" autocomplete="current-password" placeholder="Your password" data-password-input />
+                    <button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100 auth-submit">Log in <span aria-hidden="true">&#8594;</span></button>
+        </form>
+
+        <p class="auth-switch">New to PeopleDesk? <a asp-action="Register">Create an account</a></p>
+    </div>
+</section>

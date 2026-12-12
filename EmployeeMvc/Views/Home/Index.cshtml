@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "A better way to work together";
+}
+
+<section class="hero-section">
+    <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> PEOPLE FIRST. ALWAYS.</span>
+        <h1>Make room for<br /><span>great work.</span></h1>
+        <p class="hero-description">A calmer, clearer way to keep your employee information close and your team moving forward.</p>
+        <div class="hero-actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-primary btn-lg" href="#welcome">You’re all set <span aria-hidden="true">&#8594;</span></a>
+            }
+            else
+            {
+                <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Get started <span aria-hidden="true">&#8594;</span></a>
+                <a class="btn btn-link btn-lg hero-login" asp-controller="Account" asp-action="Login">I already have an account</a>
+            }
+        </div>
+        <div class="hero-note"><span class="note-check" aria-hidden="true">&#10003;</span> Simple, secure access for your team</div>
+    </div>
+
+    <div class="hero-art" aria-label="Illustration of a connected team">
+        <div class="art-glow"></div>
+        <div class="art-card art-card-main">
+            <div class="art-card-top"><span class="art-label">YOUR TEAM</span><span class="status-pill"><span></span> All together</span></div>
+            <div class="people-stack" aria-hidden="true">
+                <div class="person person-one">AM</div>
+                <div class="person person-two">JL</div>
+                <div class="person person-three">SK</div>
+                <div class="person person-four">+</div>
+            </div>
+            <h2>Good things happen<br />when people connect.</h2>
+            <div class="art-divider"></div>
+            <div class="art-card-bottom"><span>One place for your people</span><span class="sparkle" aria-hidden="true">&#10022;</span></div>
+        </div>
+        <div class="floating-tag tag-top"><span class="tag-icon tag-icon-blue" aria-hidden="true">&#10003;</span><span><strong>Easy to find</strong><small>Everything in its place</small></span></div>
+        <div class="floating-tag tag-bottom"><span class="tag-icon tag-icon-peach" aria-hidden="true">&#9733;</span><span><strong>Built for your team</strong><small>People make it happen</small></span></div>
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+    </div>
+</section>
+
+<section class="home-bottom" id="welcome">
+    <div><span class="home-bottom-kicker">A LITTLE LESS BUSYWORK</span><h2>More time for what matters.</h2></div>
+    <p>Start with a secure account and bring your team’s details together in one thoughtful workspace.</p>
+</section>

@@ -1,0 +1,87 @@
+@model EmployeeIndexViewModel
+@{
+    ViewData["Title"] = "Employees";
+    var hasFilters = !string.IsNullOrWhiteSpace(Model.Term) || Model.MinAge.HasValue || Model.MaxAge.HasValue;
+}
+
+<section class="employee-page">
+    <div class="employee-page-heading">
+        <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR PEOPLE, IN ONE PLACE</span>
+            <h1>Employees</h1>
+            <p>Find the people who make your team what it is.</p>
+        </div>
+        <span class="employee-count">@Model.Employees.Count employee@(Model.Employees.Count == 1 ? "" : "s")</span>
+    </div>
+
+    <section class="employee-filter-card" aria-label="Search and filter employees">
+        <form asp-action="Index" method="get" class="employee-filter-form">
+            <div class="employee-filter-search">
+                <label for="term" class="form-label">Search people</label>
+                <input id="term" name="term" value="@Model.Term" class="form-control" type="search" placeholder="Name or email address" />
+            </div>
+            <div>
+                <label for="minAge" class="form-label">Minimum age</label>
+                <input id="minAge" name="minAge" value="@Model.MinAge" class="form-control" type="number" inputmode="numeric" placeholder="Any" />
+            </div>
+            <div>
+                <label for="maxAge" class="form-label">Maximum age</label>
+                <input id="maxAge" name="maxAge" value="@Model.MaxAge" class="form-control" type="number" inputmode="numeric" placeholder="Any" />
+            </div>
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-primary">Apply</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="employee-table-card" aria-label="Employee results">
+        @if (Model.Employees.Count == 0)
+        {
+            <div class="employee-empty">
+                <span class="employee-empty-icon" aria-hidden="true">&#128101;</span>
+                @if (hasFilters)
+                {
+                    <h2>No people matched this search</h2>
+                    <p>Try a different name, email or age range. You can also reset the filters to see everyone.</p>
+                    <a asp-action="Index" class="btn btn-outline-primary btn-sm">Clear filters</a>
+                }
+                else
+                {
+                    <h2>No employees to show yet</h2>
+                    <p>There are no employee records in your team directory right now.</p>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table employee-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Employee</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Age</th>
+                            <th scope="col" class="text-end">Profile</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var employee in Model.Employees)
+                        {
+                            var initials = string.Join("", employee.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => char.ToUpperInvariant(part[0])));
+                            <tr>
+                                <td class="employee-name-cell">
+                                    <span class="employee-avatar" aria-hidden="true">@(string.IsNullOrEmpty(initials) ? "?" : initials)</span>
+                                    <span>@employee.FullName</span>
+                                </td>
+                                <td><a class="employee-email" href="mailto:@employee.Email">@employee.Email</a></td>
+                                <td><span class="employee-age">@employee.Age</span></td>
+                                <td class="text-end"><a asp-action="Details" asp-route-id="@employee.Id" class="employee-view-link">View profile <span aria-hidden="true">&#8594;</span></a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</section>

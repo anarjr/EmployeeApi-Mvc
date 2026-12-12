@@ -1,0 +1,35 @@
+@model EmployeeFormViewModel
+@{
+    ViewData["Title"] = "Add employee";
+}
+
+<section class="admin-page">
+    <a asp-area="Admin" asp-controller="Employees" asp-action="Index" class="employee-back-link"><span aria-hidden="true">&#8592;</span> Back to employees</a>
+    <article class="employee-form-card admin-form-card">
+        <div class="employee-form-heading">
+            <span class="auth-icon auth-icon-warm" aria-hidden="true">+</span>
+            <span class="eyebrow">A NEW TEAMMATE</span>
+            <h1>Add an employee</h1>
+            <p>Add their details to your team directory.</p>
+        </div>
+        <form asp-area="Admin" asp-controller="Employees" asp-action="Create" method="post" data-disable-on-submit>
+            @Html.AntiForgeryToken()
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label">Full name</label>
+                <input asp-for="FullName" class="form-control form-control-lg" autocomplete="name" placeholder="e.g. Alex Morgan" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email address</label>
+                <input asp-for="Email" class="form-control form-control-lg" type="email" autocomplete="email" placeholder="alex@company.com" />
+            </div>
+            <div class="mb-4">
+                <label asp-for="Age" class="form-label">Age</label>
+                <input asp-for="Age" class="form-control form-control-lg" type="number" inputmode="numeric" placeholder="Age" />
+            </div>
+            <div class="employee-form-actions">
+                <button type="submit" class="btn btn-primary btn-lg" data-submit-button>Save employee</button>
+                <a asp-area="Admin" asp-controller="Employees" asp-action="Index" class="btn btn-outline-secondary btn-lg">Cancel</a>
+            </div>
+        </form>
+    </article>
+</section>

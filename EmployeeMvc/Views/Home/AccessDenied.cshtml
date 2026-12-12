@@ -1,0 +1,10 @@
+@{
+    ViewData["Title"] = "Access denied";
+}
+
+<section class="empty-state access-denied-state">
+    <span class="eyebrow">NOT QUITE THE RIGHT KEY</span>
+    <h1>This area is for administrators.</h1>
+    <p>Your account doesn’t have permission to open this page. You can head back to the employee directory.</p>
+    <a class="btn btn-primary" asp-controller="Employee" asp-action="Index">Back to employees</a>
+</section>

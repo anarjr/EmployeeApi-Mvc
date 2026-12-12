@@ -1,0 +1,88 @@
+@model EmployeeIndexViewModel
+@{
+    ViewData["Title"] = "Manage employees";
+}
+
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> PEOPLE DIRECTORY</span>
+            <h1>Employees</h1>
+            <p>Create, update and remove employee records.</p>
+        </div>
+        <a asp-area="Admin" asp-controller="Employees" asp-action="Create" class="btn btn-primary admin-primary-action"><span aria-hidden="true">+</span> Add employee</a>
+    </div>
+
+    <section class="employee-table-card" aria-label="Employee management">
+        @if (Model.Employees.Count == 0)
+        {
+            <div class="employee-empty">
+                <span class="employee-empty-icon" aria-hidden="true">&#128101;</span>
+                <h2>Your directory is ready</h2>
+                <p>Add the first employee profile to get started.</p>
+                <a asp-area="Admin" asp-controller="Employees" asp-action="Create" class="btn btn-primary btn-sm">Add employee</a>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table employee-table admin-employee-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Employee</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Age</th>
+                            <th scope="col" class="text-end">Manage</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var employee in Model.Employees)
+                        {
+                            var initials = string.Join("", employee.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => char.ToUpperInvariant(part[0])));
+                            <tr>
+                                <td class="employee-name-cell">
+                                    <span class="employee-avatar" aria-hidden="true">@(string.IsNullOrEmpty(initials) ? "?" : initials)</span>
+                                    <span>@employee.FullName</span>
+                                </td>
+                                <td><a class="employee-email" href="mailto:@employee.Email">@employee.Email</a></td>
+                                <td><span class="employee-age">@employee.Age</span></td>
+                                <td class="text-end">
+                                    <div class="employee-row-actions">
+                                        <a asp-area="Admin" asp-controller="Employees" asp-action="Edit" asp-route-id="@employee.Id" class="employee-edit-link">Edit</a>
+                                        <button type="button" class="employee-delete-trigger" data-bs-toggle="modal" data-bs-target="#deleteEmployeeModal" data-delete-employee data-employee-id="@employee.Id" data-employee-name="@employee.FullName">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</section>
+
+@if (Model.Employees.Count > 0)
+{
+    <div class="modal fade" id="deleteEmployeeModal" tabindex="-1" aria-labelledby="deleteEmployeeTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content delete-modal-content">
+                <div class="modal-header">
+                    <div>
+                        <span class="eyebrow">PLEASE CONFIRM</span>
+                        <h2 class="modal-title" id="deleteEmployeeTitle">Remove this employee?</h2>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"><p>You’re about to remove <strong data-delete-employee-name>this employee</strong> from the directory. This can’t be undone.</p></div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <form asp-area="Admin" asp-controller="Employees" asp-action="Delete" method="post" data-disable-on-submit>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="" data-delete-employee-id />
+                        <button type="submit" class="btn btn-danger" data-submit-button data-submitting-text="Deleting...">Delete employee</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}

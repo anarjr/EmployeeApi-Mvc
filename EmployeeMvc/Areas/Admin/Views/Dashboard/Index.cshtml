@@ -1,0 +1,37 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin overview";
+}
+
+<section class="admin-page">
+    <div class="admin-page-heading">
+        <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span> PEOPLE DESK ADMIN</span>
+            <h1>Overview</h1>
+            <p>A quick pulse on your employee directory.</p>
+        </div>
+        <a asp-area="Admin" asp-controller="Employees" asp-action="Create" class="btn btn-primary admin-primary-action"><span aria-hidden="true">+</span> Add employee</a>
+    </div>
+
+    <div class="admin-stat-grid">
+        <article class="admin-stat-card">
+            <div class="admin-stat-top"><span>Total employees</span><span class="admin-stat-icon stat-icon-blue" aria-hidden="true">&#9787;</span></div>
+            <div class="admin-stat-value">@Model.TotalEmployees</div>
+            <div class="admin-stat-caption">People in your directory</div>
+        </article>
+        <article class="admin-stat-card">
+            <div class="admin-stat-top"><span>Average age</span><span class="admin-stat-icon stat-icon-warm" aria-hidden="true">&#10022;</span></div>
+            <div class="admin-stat-value">@Model.AverageAge.ToString("0.0")</div>
+            <div class="admin-stat-caption">Across the whole team</div>
+        </article>
+    </div>
+
+    <section class="admin-welcome-card">
+        <div>
+            <span class="eyebrow">YOUR TEAM, AT A GLANCE</span>
+            <h2>Good people make great work.</h2>
+            <p>Manage employee profiles from one clear, secure workspace.</p>
+        </div>
+        <a asp-area="Admin" asp-controller="Employees" asp-action="Index" class="btn btn-outline-primary">Manage employees <span aria-hidden="true">&#8594;</span></a>
+    </section>
+</section>
